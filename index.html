@@ -1,18 +1,70 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Welcome to Amberville Irish Terriers</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Amberville Irish Terriers. Our new website is coming soon. Play our little terrier jumping game while you wait.">
+<title>Amberville Irish Terriers — Coming soon</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fafafa;color:#535353;font-family:'Courier New',monospace}main{max-width:768px;margin:auto;padding:13vh 24px 40px;text-align:center}h1{font-size:clamp(22px,4vw,32px);letter-spacing:-1px;margin:0 0 28px}h2{font-size:18px}p{font-size:14px;line-height:1.8}.intro{margin-bottom:36px}canvas{display:block;width:100%;aspect-ratio:720/220;image-rendering:pixelated;touch-action:manipulation;cursor:pointer}canvas:focus-visible{outline:2px dashed #535353;outline-offset:6px}.hint{font-size:12px;margin-top:22px}#status{min-height:26px;font-size:13px}footer{margin-top:48px;font-size:11px;color:#777}@media(max-width:480px){main{padding:10vh 16px 24px}}
+</style>
 </head>
 <body>
-
-    <h1>Welcome to Amberville Irish Terriers</h1>
-    <h2>Welcome to our website</h2>
-
-    <p>Discover our wonderful Irish Terriers.</p>
-    <p>Our new website is coming soon.</p>
-
+<main>
+<h1>Amberville Irish Terriers</h1>
+<section class="intro"><h2>Our new website is coming soon.</h2><p>A little terrier. A little adventure.<br>Have a play while we get things ready.</p></section>
+<canvas id="game" width="720" height="220" tabindex="0" role="button" aria-label="Terrier jumping game. Press Space, Arrow Up or Enter, or tap to jump over fences. Press again after game over to restart."></canvas>
+<p class="hint">SPACE / TAP / CLICK TO JUMP</p>
+<p id="status" role="status" aria-live="polite">Ready when you are.</p>
+<footer>AMBERVILLE IRISH TERRIERS</footer>
+</main>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),status=document.getElementById('status');
+const ground=178,dog={x:65,y:134,vy:0};
+let state='ready',obstacles=[],distance=0,speed=285,next=1.5,last=0,elapsed=0,best=0,ended=0;
+try{best=Number(localStorage.getItem('amberville-best'))||0}catch(e){}
+const score=()=>Math.floor(distance/12);
+function jump(){
+ if(state==='over'&&performance.now()-ended<350)return;
+ if(state!=='running'){obstacles=[];distance=0;speed=285;next=1.5;elapsed=0;dog.y=134;dog.vy=0;state='running';status.textContent='Jump over the fences!'}
+ if(dog.y>=134)dog.vy=-570;
+}
+document.addEventListener('keydown',e=>{if(['Space','ArrowUp','Enter'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}});
+canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.focus();jump()});
+function drawDog(){
+ const stride=state==='running'&&dog.y>=134?Math.floor(elapsed*12)%2:0;
+ ctx.save();ctx.translate(dog.x,Math.round(dog.y));ctx.fillStyle='#535353';
+ // Upright tail, folded ear, long muzzle and beard form a small terrier silhouette.
+ [[8,18,33,16],[4,9,5,20],[1,5,5,9],[35,9,17,20],[39,3,9,10],[47,14,12,10],[48,23,9,7],[37,28,12,5]].forEach(b=>ctx.fillRect(...b));
+ ctx.fillRect(12,31,6,stride?8:13);ctx.fillRect(stride?7:12,39,10,5);
+ ctx.fillRect(32,31,6,stride?13:8);ctx.fillRect(stride?32:37,39,10,5);
+ ctx.fillStyle='#fafafa';ctx.fillRect(46,11,3,3);ctx.fillRect(39,6,3,7);ctx.restore();
+}
+function update(dt,now){
+ elapsed+=dt;distance+=speed*dt;speed=Math.min(440,285+distance/220);
+ dog.vy+=1700*dt;dog.y=Math.min(134,dog.y+dog.vy*dt);if(dog.y===134)dog.vy=0;
+ next-=dt;if(next<=0){obstacles.push({x:730,w:25+Math.floor(Math.random()*12),h:29+Math.floor(Math.random()*10)});next=1.25+Math.random()*.8}
+ for(const o of obstacles){o.x-=speed*dt;
+  if(dog.x+47>o.x+3&&dog.x+9<o.x+o.w-3&&dog.y+41>ground-o.h+3){
+   state='over';ended=now;best=Math.max(best,score());try{localStorage.setItem('amberville-best',String(best))}catch(e){}
+   status.textContent='Good run! Press or tap to try again. Score: '+score()+'.';break;
+  }
+ }
+ obstacles=obstacles.filter(o=>o.x+o.w>0);
+}
+function draw(){
+ ctx.clearRect(0,0,720,220);ctx.fillStyle='#535353';ctx.font='14px monospace';ctx.textAlign='right';
+ ctx.fillText('HI '+String(best).padStart(5,'0')+'  '+String(score()).padStart(5,'0'),702,25);ctx.fillRect(0,ground,720,1);
+ for(let i=0;i<24;i++){let x=((i*43-distance*.85)%760+760)%760;ctx.fillRect(x,ground+7+(i%3)*5,i%2?3:7,1)}
+ drawDog();ctx.fillStyle='#535353';
+ for(const o of obstacles){let x=Math.round(o.x);ctx.fillRect(x,ground-o.h,6,o.h);ctx.fillRect(x+o.w-6,ground-o.h,6,o.h);ctx.fillRect(x,ground-o.h+8,o.w,5);ctx.fillRect(x,ground-12,o.w,5)}
+ if(state!=='running'){ctx.textAlign='center';ctx.font='bold 16px monospace';ctx.fillText(state==='over'?'GAME OVER':'READY, TERRIER?',380,92);ctx.font='12px monospace';ctx.fillText(state==='over'?'PRESS TO PLAY AGAIN':'PRESS TO JUMP',380,116)}
+}
+function frame(now){const dt=last?Math.min((now-last)/1000,.035):0;last=now;if(state==='running'&&!document.hidden)update(dt,now);draw();requestAnimationFrame(frame)}
+document.addEventListener('visibilitychange',()=>{last=0});requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>
