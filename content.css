@@ -248,6 +248,59 @@ h2 {
   font-size: 14px;
 }
 
+/* Photo viewer */
+.gallery-slide button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+}
+
+.gallery-track.is-dragging button {
+  cursor: grabbing;
+}
+
+html:has(.photo-viewer[open]) {
+  overflow: hidden;
+}
+
+.photo-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #101010;
+  cursor: default;
+}
+
+.photo-viewer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-viewer button {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  color: white;
+  font: 30px/1 Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
 /* Contact details and links. */
 .contact-details {
   margin: 0;

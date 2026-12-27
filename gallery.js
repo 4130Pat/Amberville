@@ -1,3 +1,27 @@
+// One full-screen viewer for every gallery on this page.
+const viewer = document.createElement('dialog');
+viewer.className = 'photo-viewer';
+viewer.setAttribute('aria-label', 'Enlarged photograph');
+
+const photo = document.createElement('img');
+const closeButton = document.createElement('button');
+closeButton.type = 'button';
+closeButton.setAttribute('aria-label', 'Close photograph');
+closeButton.textContent = '×';
+viewer.append(photo, closeButton);
+document.body.append(viewer);
+
+function openPhoto(image) {
+  // Show the cached image immediately. Request detail only for this photo.
+  photo.alt = image.alt;
+  photo.src = image.currentSrc || image.src;
+  viewer.showModal();
+  if (image.dataset.full) photo.src = image.dataset.full;
+}
+
+viewer.addEventListener('click', () => viewer.close());
+viewer.addEventListener('close', () => photo.removeAttribute('src'));
+
 // The HTML contains one set of photographs. Copies on either side allow looping.
 document.querySelectorAll('[data-gallery]').forEach(gallery => {
   const track = gallery.querySelector('.gallery-track');
@@ -9,7 +33,6 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     return slides.map(slide => {
       const copy = slide.cloneNode(true);
       copy.setAttribute('aria-hidden', 'true');
-      copy.setAttribute('inert', '');
       copy.removeAttribute('id');
       copy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
       return copy;
@@ -21,11 +44,28 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   track.classList.add('is-looping');
 
   const tiles = Array.from(track.children);
+  // The track is a single Tab stop. Enter enlarges the leading photograph.
+  track.setAttribute('aria-keyshortcuts', 'Enter Space ArrowLeft ArrowRight');
+  tiles.forEach(tile => {
+    const image = tile.querySelector('img');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.tabIndex = -1;
+    button.setAttribute('aria-label', 'Enlarge ' + image.alt);
+    button.setAttribute('aria-haspopup', 'dialog');
+    image.replaceWith(button);
+    button.append(image);
+    button.addEventListener('click', event => {
+      if (event.detail === 0 || !moved) openPhoto(image);
+    });
+  });
+
   const count = slides.length;
   let current = 0;
   let edges = [];
   let animation = 0;
   let drag = null;
+  let moved = false;
 
   // Anchor the current photo in the middle set, including after a resize.
   // Measure each edge separately so portrait and landscape photos can mix.
@@ -71,6 +111,10 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   gallery.querySelector('[data-next]').addEventListener('click', () => move(1));
   track.addEventListener('keydown', event => {
     track.classList.remove('pointer-interaction');
+    if (event.target === track && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      openPhoto(slides[current].querySelector('img'));
+    }
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
       event.preventDefault();
       move(event.key === 'ArrowLeft' ? -1 : 1);
@@ -84,8 +128,11 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     if (!event.isPrimary || event.button !== 0) return;
     cancelAnimationFrame(animation);
     track.classList.add('pointer-interaction');
-    drag = { id: event.pointerId, x: event.clientX, left: track.scrollLeft };
-    track.setPointerCapture(event.pointerId);
+    moved = false;
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: track.scrollLeft };
+    // Keep clicks on the button even when the visible tile is a loop copy.
+    const target = event.target.closest('button') || track;
+    target.setPointerCapture(event.pointerId);
     track.classList.add('is-dragging');
     if (event.pointerType === 'mouse') {
       event.preventDefault();
@@ -94,6 +141,8 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
 
   track.addEventListener('pointermove', event => {
     if (!drag || drag.id !== event.pointerId) return;
+    if (Math.hypot(drag.x - event.clientX, drag.y - event.clientY) > 8) moved = true;
+    if (!moved) return;
     const index = count + current;
     const left = drag.left + drag.x - event.clientX;
     track.scrollLeft = Math.max(edges[index - 1], Math.min(left, edges[index + 1]));
@@ -102,6 +151,7 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
   function finishDrag(event) {
     if (!drag || drag.id !== event.pointerId) return;
     const distance = event.type === 'pointerup' ? drag.x - event.clientX : 0;
+    if (event.type !== 'pointerup' || Math.abs(distance) > 8) moved = true;
     drag = null;
     track.classList.remove('is-dragging');
     move(Math.abs(distance) >= 32 ? Math.sign(distance) : 0);
