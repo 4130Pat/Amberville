@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Dogs | Amberville Irish Terriers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="menu.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep this consistent across all four pages. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a
+        class="logo"
+        href="./"
+        aria-label="Amberville Irish Terriers home"
+      >
+        <!-- Terrier logo; the adjacent text supplies the accessible name. -->
+        <img
+          class="logo-image"
+          src="images/Amber%20Logo.svg"
+          alt=""
+          width="3285"
+          height="2127"
+        >
+        <span>
+          <span class="logo-name">Amberville</span>
+          <span class="logo-subtitle">Irish Terriers</span>
+        </span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="about.html">About</a>
+        <a href="our-dogs.html" aria-current="page">Our Dogs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Add this page's content below. -->
+  <main class="dogs-page" aria-label="Our Dogs">
+    <section class="page-intro">
+      <h1>Our dogs.</h1>
+      <p class="lead">Four generations of Irish Terriers, one family.</p>
+    </section>
+    <section id="meet-the-dogs" class="dog-grid" aria-label="Our four dogs">
+      <article class="dog-profile">
+        <a class="dog-card-link" href="#amber" aria-label="Read more about Amber">
+          <!-- Profile photograph of Amber. -->
+          <img class="portrait-amber" src="images/amber.jpg" alt="Amber, an Irish terrier" width="918" height="640" loading="lazy">
+          <div class="dog-copy">
+            <p class="eyebrow">Great-grandmother</p>
+            <h2>Amber</h2>
+            <p class="dog-registered-name">Brazan Amber Pageant</p>
+            <p class="dog-titles">International Champion, Jersey Champion, Polish Champion</p>
+          </div>
+          <span class="dog-card-prompt">Meet Amber</span>
+        </a>
+      </article>
+      <article class="dog-profile">
+        <a class="dog-card-link" href="#hazel" aria-label="Read more about Hazel">
+          <!-- Profile photograph of Hazel. -->
+          <img class="portrait-hazel" src="images/hazel-clean.png" alt="Hazel, an Irish terrier" width="500" height="333" loading="lazy">
+          <div class="dog-copy">
+            <p class="eyebrow">Grandmother</p>
+            <h2>Hazel</h2>
+            <p class="dog-registered-name">Amberville Fortune Cookie</p>
+            <p class="dog-titles">International Champion, Polish Champion</p>
+          </div>
+          <span class="dog-card-prompt">Meet Hazel</span>
+        </a>
+      </article>
+      <article class="dog-profile">
+        <a class="dog-card-link" href="#sienna" aria-label="Read more about Sienna">
+          <!-- Profile photograph of Sienna. -->
+          <img class="portrait-sienna" src="images/sienna-fixed.jpg" alt="Sienna, an Irish terrier" width="2314" height="3085" loading="lazy">
+          <div class="dog-copy">
+            <p class="eyebrow">Mother</p>
+            <h2>Sienna</h2>
+            <p class="dog-registered-name">Amberville No One Like You</p>
+            <p class="dog-titles">UK Champion, Jersey Champion, International Champion, Polish Champion</p>
+          </div>
+          <span class="dog-card-prompt">Meet Sienna</span>
+        </a>
+      </article>
+      <article class="dog-profile">
+        <a class="dog-card-link" href="#savannah" aria-label="Read more about Savannah">
+          <!-- Profile photograph of Savannah. -->
+          <img class="portrait-savannah" src="images/savannah.jpg" alt="Savannah, an Irish terrier" width="4032" height="3024" loading="lazy">
+          <div class="dog-copy">
+            <p class="eyebrow">Daughter</p>
+            <h2>Savannah</h2>
+            <p class="dog-registered-name">Amberville Solar Symphony</p>
+          </div>
+          <span class="dog-card-prompt">Meet Savannah</span>
+        </a>
+      </article>
+    </section>
+
+    <!-- Amber: biography and seven gallery images. -->
+    <section id="amber" class="dog-detail" aria-labelledby="amber-heading" tabindex="-1">
+      <div class="dog-detail-story">
+        <div>
+          <p class="eyebrow">Great-grandmother</p>
+          <h2 id="amber-heading">Amber.</h2>
+          <p class="dog-registered-name">Brazan Amber Pageant (2012-2025)</p>
+          <p class="dog-titles">International Champion, Jersey Champion, Polish Champion</p>
+          <a class="back-to-dogs" href="#meet-the-dogs">Back to all dogs</a>
+        </div>
+        <div class="body-copy">
+          <p>She arrived in our house and immediately promoted herself to Boss. Stubborn, nosy, hilarious, and gloriously opinionated, Amber lived life entirely on her own terms. She kept us on our toes, demanded what she wanted until she got it, and firmly believed that the best meals in life were the ones stolen straight off the dinner table. A true champion in the ring and the biggest character in our hearts. We miss her endlessly. Gone, but never forgotten.</p>
+        </div>
+      </div>
+      <div class="dog-detail-gallery" data-gallery>
+        <div class="section-heading">
+          <h3>Amber in pictures</h3>
+          <div class="gallery-controls" hidden>
+            <button type="button" data-previous aria-label="Previous photo of Amber">
+              <span class="gallery-chevron chevron-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-next aria-label="Next photo of Amber">
+              <span class="gallery-chevron chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+
+        <div class="gallery-track" tabindex="0" role="region" aria-label="Amber: seven images">
+          <figure class="gallery-slide">
+            <img
+              src="images/young-amber.jpg"
+              alt="Amber as a young Irish terrier puppy"
+              width="960"
+              height="640"
+              loading="lazy"
+            >
+            <figcaption>Small paws. Big plans.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/amber-drawing.jpg"
+              alt="Amber, hand drawn by her human brother Max"
+              width="1241"
+              height="1241"
+              loading="lazy"
+            >
+            <figcaption>Hand drawn by Amber’s human brother, Max.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/amber-sunset.jpg"
+              alt="Amber silhouetted against a golden sunset on the beach"
+              width="960"
+              height="960"
+              loading="lazy"
+            >
+            <figcaption>Even the sun knew who was boss.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/amber-spa-day.jpg"
+              alt="Amber wrapped in a purple towel on a sofa"
+              width="960"
+              height="1200"
+              loading="lazy"
+            >
+            <figcaption>Spa day. Service expected.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/amber-garden.jpg"
+              alt="Amber relaxing on a brick wall in the garden"
+              width="1080"
+              height="1080"
+              loading="lazy"
+            >
+            <figcaption>Garden supervisor, on duty.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/amber-snow.jpg"
+              alt="Amber with snow on her nose and paws"
+              width="738"
+              height="960"
+              loading="lazy"
+            >
+            <figcaption>Caught nose-deep in winter.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/amber-close-up.jpg"
+              alt="Close-up portrait of Amber looking to one side"
+              width="535"
+              height="535"
+              loading="lazy"
+            >
+            <figcaption>Did someone say dinner?</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hazel: biography and five gallery photographs. -->
+    <section id="hazel" class="dog-detail" aria-labelledby="hazel-heading" tabindex="-1">
+      <div class="dog-detail-story">
+        <div>
+          <p class="eyebrow">Grandmother</p>
+          <h2 id="hazel-heading">Hazel.</h2>
+          <p class="dog-registered-name">Amberville Fortune Cookie</p>
+          <p class="dog-titles">International Champion, Polish Champion</p>
+          <a class="back-to-dogs" href="#meet-the-dogs">Back to all dogs</a>
+        </div>
+        <div class="body-copy">
+          <p>Half-genius, half-kangaroo, Hazel is famous for her brains and her gravity-defying flying skills - in her younger years, her paws barely touched the ground! Alongside her mum Amber, she formed an unstoppable duo in the show ring, winning a record number of Best Brace in Show titles on Jersey and reigning as Best Channel Island Brace for four consecutive years. After proving herself as an amazing mum, she is now happily retired, soaking up the good life and spoiling her granddaughter, baby Savannah.</p>
+        </div>
+      </div>
+      <div class="dog-detail-gallery" data-gallery>
+        <div class="section-heading">
+          <h3>Hazel in pictures</h3>
+          <div class="gallery-controls" hidden>
+            <button type="button" data-previous aria-label="Previous photo of Hazel">
+              <span class="gallery-chevron chevron-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-next aria-label="Next photo of Hazel">
+              <span class="gallery-chevron chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-track" tabindex="0" role="region" aria-label="Hazel: five photos">
+          <figure class="gallery-slide">
+            <img
+              src="images/hazel-with-puppies.jpg"
+              alt="Hazel lying with her newborn puppies"
+              width="867"
+              height="784"
+              loading="lazy"
+            >
+            <figcaption>Mum mode: fully activated.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/hazel-sunset-flight.jpg"
+              alt="Hazel leaping above the beach at sunset"
+              width="960"
+              height="960"
+              loading="lazy"
+            >
+            <figcaption>Sunset, with extra altitude.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/hazel-beach-jump.jpg"
+              alt="Hazel jumping on a sunny beach"
+              width="960"
+              height="960"
+              loading="lazy"
+            >
+            <figcaption>Paws? Optional.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/hazel-flying.jpg"
+              alt="Hazel stretched out in mid-air beside the sea"
+              width="960"
+              height="960"
+              loading="lazy"
+            >
+            <figcaption>Half terrier. Half kangaroo.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img
+              src="images/hazel-relaxing.jpg"
+              alt="Hazel resting under a wicker chair"
+              width="1440"
+              height="1440"
+              loading="lazy"
+            >
+            <figcaption>Flight crew on a break.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sienna: biography and five gallery photographs. -->
+    <section id="sienna" class="dog-detail" aria-labelledby="sienna-heading" tabindex="-1">
+      <div class="dog-detail-story">
+        <div>
+          <p class="eyebrow">Mother</p>
+          <h2 id="sienna-heading">Sienna.</h2>
+          <p class="dog-registered-name">Amberville No One Like You</p>
+          <p class="dog-titles">UK Champion, Jersey Champion, International Champion, Polish Champion</p>
+          <a class="back-to-dogs" href="#meet-the-dogs">Back to all dogs</a>
+        </div>
+        <div class="body-copy">
+          <p>Smart, funny, and effortlessly athletic, Sienna is pure elegance in the show ring and pure grace when flying across the beach. As one judge famously summed her up: &quot;So perfectly named and chock full of quality... A charming character and splendid showgirl.&quot; Whether she is turning heads in the big ring or soaring mid-air with her favorite ball, she does it all with style. Her latest - and perhaps greatest - achievement? Becoming a proud mum to six beautiful pups!</p>
+        </div>
+      </div>
+      <div class="dog-detail-gallery" data-gallery>
+        <div class="section-heading">
+          <h3>Sienna in pictures</h3>
+          <div class="gallery-controls" hidden>
+            <button type="button" data-previous aria-label="Previous photo of Sienna">
+              <span class="gallery-chevron chevron-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-next aria-label="Next photo of Sienna">
+              <span class="gallery-chevron chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-track" tabindex="0" role="region" aria-label="Sienna: five photos">
+          <figure class="gallery-slide">
+            <img src="images/IMG_4936.jpg" alt="Sienna resting on a grooming table" width="2790" height="3720" loading="lazy">
+            <figcaption>Looking her best.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_7112.jpg" alt="Sienna greeting a woman outdoors" width="3024" height="4032" loading="lazy">
+            <figcaption>A joyful reunion.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_7667.jpg" alt="Sienna with her handler at a dog show" width="981" height="983" loading="lazy">
+            <figcaption>Ready for the ring.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_2147.jpg" alt="Sienna playing with a ball on the beach" width="3024" height="4032" loading="lazy">
+            <figcaption>Beach day, ball in tow.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_1993.jpg" alt="Sienna leaping through the sea with a ball" width="3240" height="4320" loading="lazy">
+            <figcaption>Baywatch.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Savannah: biography and five gallery photographs. -->
+    <section id="savannah" class="dog-detail" aria-labelledby="savannah-heading" tabindex="-1">
+      <div class="dog-detail-story">
+        <div>
+          <p class="eyebrow">Daughter</p>
+          <h2 id="savannah-heading">Savannah.</h2>
+          <p class="dog-registered-name">Amberville Solar Symphony</p>
+          <a class="back-to-dogs" href="#meet-the-dogs">Back to all dogs</a>
+        </div>
+        <div class="body-copy">
+          <p>The youngest addition to the Amberville dynasty, Savannah is Sienna’s daughter and the newest spark in the household. Carrying on the family legacy from her great-grandmother Amber, grandmother Hazel, and mum Sienna, she has plenty of big paws to fill - and all the charm, energy, and terrier spirit to do it. With her whole life ahead of her, we can't wait to see what mischief and magic this little star gets up to next!</p>
+        </div>
+      </div>
+      <div class="dog-detail-gallery" data-gallery>
+        <div class="section-heading">
+          <h3>Savannah in pictures</h3>
+          <div class="gallery-controls" hidden>
+            <button type="button" data-previous aria-label="Previous photo of Savannah">
+              <span class="gallery-chevron chevron-left" aria-hidden="true"></span>
+            </button>
+            <button type="button" data-next aria-label="Next photo of Savannah">
+              <span class="gallery-chevron chevron-right" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-track" tabindex="0" role="region" aria-label="Savannah: five photos">
+          <figure class="gallery-slide">
+            <img src="images/IMG_4374.jpg" alt="Savannah as a puppy resting on a wooden deck" width="3075" height="3024" loading="lazy">
+            <figcaption>Small dog, big dreams.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_6504.jpg" alt="Savannah exploring rocks by the sea" width="4032" height="3024" loading="lazy">
+            <figcaption>A little explorer.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_6696.jpg" alt="Savannah walking on a sandy beach" width="4032" height="3024" loading="lazy">
+            <figcaption>Paws on the sand.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_6778.jpg" alt="Savannah on the beach at sunset" width="3253" height="2782" loading="lazy">
+            <figcaption>Chasing the last light.</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <img src="images/IMG_6779.jpg" alt="Savannah standing by the sea at sunset" width="2653" height="2609" loading="lazy">
+            <figcaption>A moment in the sunset.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">Amberville Irish Terriers</footer>
+</body>
+</html>
