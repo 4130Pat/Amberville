@@ -297,8 +297,25 @@ html:has(.photo-viewer[open]) {
   border-radius: 50%;
   background: rgb(0 0 0 / 55%);
   color: white;
-  font: 30px/1 Helvetica, Arial, sans-serif;
+  font-size: 0;
   cursor: pointer;
+}
+
+/* Centre both strokes independently of the font's baseline. */
+.photo-viewer button::before,
+.photo-viewer button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.photo-viewer button::after {
+  transform: rotate(-45deg);
 }
 
 /* Contact details and links. */
