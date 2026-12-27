@@ -3,24 +3,39 @@ const viewer = document.createElement('dialog');
 viewer.className = 'photo-viewer';
 viewer.setAttribute('aria-label', 'Enlarged photograph');
 
-const photo = document.createElement('img');
 const closeButton = document.createElement('button');
 closeButton.type = 'button';
 closeButton.setAttribute('aria-label', 'Close photograph');
 closeButton.textContent = '×';
-viewer.append(photo, closeButton);
 document.body.append(viewer);
 
-function openPhoto(image) {
-  // Show the cached image immediately. Request detail only for this photo.
-  photo.alt = image.alt;
-  photo.src = image.currentSrc || image.src;
+async function openPhoto(image) {
+  // Keep the carousel photo visible while the full-size copy downloads.
+  const preview = new Image();
+  preview.alt = image.alt;
+  preview.src = image.currentSrc || image.src;
+  viewer.replaceChildren(preview, closeButton);
   viewer.showModal();
-  if (image.dataset.full) photo.src = image.dataset.full;
+
+  if (!image.dataset.full) return;
+  const full = new Image();
+  full.alt = image.alt;
+  full.src = image.dataset.full;
+  try {
+    await full.decode();
+  } catch {
+    // A failed download or decode should leave the preview in place.
+    return;
+  }
+  // An earlier download must never replace a newly opened photo.
+  if (viewer.open && preview.parentNode === viewer) preview.replaceWith(full);
 }
 
 viewer.addEventListener('click', () => viewer.close());
-viewer.addEventListener('close', () => photo.removeAttribute('src'));
+viewer.addEventListener('close', () => {
+  // The close event can arrive after another photo has already opened.
+  if (!viewer.open) viewer.replaceChildren();
+});
 
 // The HTML contains one set of photographs. Copies on either side allow looping.
 document.querySelectorAll('[data-gallery]').forEach(gallery => {
