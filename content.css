@@ -1,0 +1,500 @@
+/* CONTENT DESIGN — shared by all four pages.
+   Edit colours here; header and hero settings remain in style.css. */
+:root {
+  --colour-text: #1d1d1f;
+  --colour-muted: #626268;
+  --colour-panel: #f5f5f7;
+}
+
+/* Typography and generous spacing */
+body {
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 24px;
+  font-size: clamp(48px, 7vw, 88px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  color: var(--colour-muted);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 650px;
+  color: var(--colour-muted);
+  font-size: clamp(19px, 2.5vw, 25px);
+  line-height: 1.5;
+}
+
+.body-copy {
+  color: var(--colour-muted);
+  font-size: 18px;
+}
+
+.page-intro {
+  padding: clamp(64px, 10vw, 120px) 0 64px;
+}
+
+.content-width {
+  max-width: var(--page-width);
+  margin: auto;
+  padding-right: var(--page-padding);
+  padding-left: var(--page-padding);
+}
+
+.home-introduction {
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+
+.story-layout,
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 64px;
+  padding: 48px 0 88px;
+  border-top: 1px solid var(--colour-border);
+}
+
+/* Four dog profiles, with large image areas and understated text. */
+.dog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 32px;
+  padding-bottom: 100px;
+}
+
+.dog-profile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.dog-copy {
+  padding: 24px 4px 0;
+}
+
+.dog-copy .eyebrow {
+  margin-bottom: 8px;
+}
+
+.dog-copy h2 {
+  margin-bottom: 14px;
+}
+
+.dog-copy > p:last-child {
+  max-width: 45ch;
+  margin-bottom: 0;
+  color: var(--colour-muted);
+  font-size: 17px;
+}
+
+/* Native scrolling is the fallback when gallery.js is unavailable. */
+.gallery-section {
+  min-width: 0;
+  padding: 56px 0 88px;
+  border-top: 1px solid var(--colour-border);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.gallery-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.gallery-controls[hidden] {
+  display: none;
+}
+
+.gallery-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--colour-muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.gallery-controls button:hover {
+  color: var(--colour-text);
+}
+
+/* Small chevrons, with a comfortable invisible click area. */
+.gallery-chevron {
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+}
+
+.chevron-left {
+  transform: rotate(-135deg);
+}
+
+.chevron-right {
+  transform: rotate(45deg);
+}
+
+.gallery-track {
+  margin-top: 20px;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 4px 4px 20px;
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Handle horizontal gestures in gallery.js, leaving page scrolling and zoom native. */
+.gallery-track.is-looping {
+  overflow-x: hidden;
+  touch-action: pan-y pinch-zoom;
+  scroll-snap-type: none;
+  cursor: grab;
+  user-select: none;
+  overflow-anchor: none;
+}
+
+.gallery-track.is-dragging {
+  cursor: grabbing;
+}
+
+.gallery-track img {
+  -webkit-user-drag: none;
+}
+
+.gallery-track:focus-visible:not(.pointer-interaction) {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 4px;
+}
+
+.gallery-slide {
+  flex: 0 0 auto;
+  width: max-content;
+  min-width: 0;
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.gallery-slide img {
+  display: block;
+  /* Equal height, natural width: each tile follows its own photo proportions. */
+  width: auto;
+  height: clamp(220px, 32vw, 460px);
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.gallery-slide figcaption {
+  /* Wrap the caption within the photo, even on a narrow portrait. */
+  width: 0;
+  min-width: 100%;
+  padding-top: 14px;
+  color: var(--colour-muted);
+  font-size: 14px;
+}
+
+/* Contact details and links. */
+.contact-details {
+  margin: 0;
+}
+
+.contact-details > div {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.contact-details > div:first-child {
+  padding-top: 0;
+}
+
+.contact-details dt {
+  margin-bottom: 6px;
+  color: var(--colour-muted);
+  font-size: 14px;
+}
+
+.contact-details dd {
+  margin: 0;
+  font-size: clamp(18px, 2vw, 23px);
+  overflow-wrap: anywhere;
+}
+
+.contact-details a {
+  color: inherit;
+  text-decoration-color: var(--colour-accent);
+  text-underline-offset: 4px;
+}
+
+.site-footer {
+  padding: 28px var(--page-padding);
+  border-top: 1px solid var(--colour-border);
+  color: var(--colour-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Mobile layouts */
+@media (max-width: 640px) {
+  .story-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 56px;
+  }
+
+  .dog-grid {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-bottom: 64px;
+  }
+
+  .gallery-slide img {
+    /* Fit even the widest (3:2) photo inside the padded track. */
+    height: min(240px, (100vw - 2 * var(--page-padding) - 8px) / 1.5);
+  }
+
+  .gallery-track {
+    gap: 16px;
+  }
+
+  .home-introduction {
+    padding-top: 0;
+    padding-bottom: 40px;
+  }
+}
+
+/* Dog cards link to the extended profiles further down the same page. */
+html {
+  scroll-behavior: smooth;
+}
+
+.dog-card-link {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.dog-card-prompt {
+  display: inline-block;
+  margin: 20px 4px 0;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Keep every Meet link green, including while its card is hovered. */
+.dog-card-link .dog-card-prompt,
+.dog-card-link:hover .dog-card-prompt {
+  color: var(--colour-accent);
+}
+
+/* Extended profiles: generous room for a story and an independent gallery. */
+.dog-detail {
+  padding: 80px 0;
+  border-top: 1px solid var(--colour-border);
+  scroll-margin-top: 32px;
+}
+
+#meet-the-dogs {
+  scroll-margin-top: 32px;
+}
+
+.dog-detail-story {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 64px;
+  margin-bottom: 48px;
+}
+
+.dog-detail-story h2 {
+  margin-bottom: 24px;
+  font-size: clamp(40px, 6vw, 64px);
+}
+
+.back-to-dogs {
+  color: var(--colour-muted);
+  font-size: 15px;
+  text-underline-offset: 5px;
+}
+
+.dog-detail-gallery h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 640px) {
+  .dog-detail {
+    padding: 56px 0;
+  }
+
+  .dog-detail-story {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Dark green accents: dividers use the same colour via --colour-border. */
+.eyebrow,
+.gallery-controls button,
+.dog-card-prompt,
+.back-to-dogs,
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--colour-accent);
+}
+
+.gallery-controls button:hover {
+  color: var(--colour-text);
+}
+
+/* Registered names and titles supplied for the dog profiles. */
+.dog-registered-name {
+  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.dog-titles {
+  max-width: 40ch;
+  color: var(--colour-accent);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Portrait photographs need a higher crop to keep the faces in view. */
+.dog-profile .portrait-sienna {
+  /* Frame from the top so both ears and the full head stay visible. */
+  object-position: center top;
+}
+
+
+
+/* Matching introductory heading spacing on About, Our Dogs and Contact. */
+.contact-page .page-intro,
+.about-page .page-intro,
+.dogs-page .page-intro {
+  padding: clamp(36px, 5vw, 60px) 0 32px;
+}
+
+.contact-page .page-intro h1,
+.about-page .page-intro h1,
+.dogs-page .page-intro h1 {
+  margin-bottom: 16px;
+}
+
+.contact-page .page-intro .lead,
+.about-page .page-intro .lead,
+.dogs-page .page-intro .lead {
+  margin-bottom: 0;
+}
+
+.dogs-page .dog-detail {
+  padding: 48px 0;
+}
+
+.dogs-page .dog-detail-story {
+  gap: 40px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 640px) {
+  .dogs-page .dog-detail {
+    padding: 36px 0;
+  }
+
+  .dogs-page .dog-detail-story {
+    gap: 24px;
+  }
+}
+
+/* Amber's portrait sits within the About story, beside the text on desktop. */
+.story-portrait figure {
+  margin: 0;
+}
+
+.story-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.story-portrait figcaption {
+  margin-top: 12px;
+  color: var(--colour-muted);
+  font-size: 14px;
+}
+
+/* Registered names keep the same dark style, with or without a titles line. */
+.dog-registered-name,
+.dog-copy > .dog-registered-name:last-child {
+  color: var(--colour-text);
+  font-size: 18px;
+  font-weight: 500;
+}

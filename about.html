@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Amberville Irish Terriers</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="content.css">
+  <script src="menu.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <!-- Shared header: keep this consistent across all four pages. -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a
+        class="logo"
+        href="index.html"
+        aria-label="Amberville Irish Terriers home"
+      >
+        <!-- Terrier logo; the adjacent text supplies the accessible name. -->
+        <img
+          class="logo-image"
+          src="images/Amber%20Logo.svg"
+          alt=""
+          width="3285"
+          height="2127"
+        >
+        <span>
+          <span class="logo-name">Amberville</span>
+          <span class="logo-subtitle">Irish Terriers</span>
+        </span>
+      </a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="navigation"
+      >
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="about.html" aria-current="page">About</a>
+        <a href="my-dogs.html">Our Dogs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Add this page's content below. -->
+  <main class="about-page" aria-label="About">
+    <section class="page-intro">
+      <h1>About Amberville Irish Terriers</h1>
+    </section>
+    <section class="story-layout" aria-labelledby="story-heading">
+      <div class="story-portrait">
+        <h2 id="story-heading">Our story.</h2>
+        <figure>
+          <img
+            src="images/amber-drawing.jpg"
+            alt="Pencil portrait of Amber, the foundation of Amberville Irish Terriers"
+            width="1241"
+            height="1241"
+            loading="lazy"
+          >
+          <figcaption>Amber - hand drawn by her human brother, Max.</figcaption>
+        </figure>
+      </div>
+      <div class="body-copy">
+        <p>Amberville Irish Terriers was founded in 2012, when our very first Irish Terrier, Brazan Amber Pageant - affectionately known to us simply as Amber - joined our family. Amber quickly became the heart and foundation of our line. She brought endless joy and laughter into our lives, accompanied us on our many travels, and was a deeply cherished member of our family.</p>
+        <p>In the show ring, Amber proved to be just as remarkable. Over the years, she earned multiple prestigious honours, including International Champion, Jersey Champion, and Polish Champion titles, alongside multiple Best in Show wins and Best Veteran in Breed at the world-renowned Crufts. Today, her spirit lives on in our kennel name, Amberville, and her exceptional bloodline continues through the generations of Irish Terriers that have followed.</p>
+        <p>We are a small, dedicated hobby kennel and breed only occasionally - and solely when we plan to keep a puppy ourselves. Every litter is born and raised right inside our home, becoming part of our daily family life from their very first breath.</p>
+        <p>From time to time, we have puppies available to loving, experienced homes. Whether you would like to enquire about future litters or simply learn more about this wonderful breed, please feel free to reach out - we are always delighted to talk about Irish Terriers.</p>
+      </div>
+    </section>
+    <section id="life-at-amberville" class="gallery-section" aria-labelledby="gallery-heading" data-gallery>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">In pictures</p>
+          <h2 id="gallery-heading">Life at Amberville</h2>
+        </div>
+        <div class="gallery-controls" hidden>
+          <button type="button" data-previous aria-label="Previous photo">
+            <span class="gallery-chevron chevron-left" aria-hidden="true"></span>
+          </button>
+          <button type="button" data-next aria-label="Next photo">
+            <span class="gallery-chevron chevron-right" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="gallery-track" tabindex="0" role="region" aria-label="Life at Amberville: nine photos">
+        <figure class="gallery-slide">
+          <img
+            src="images/young-amber.jpg"
+            alt="Amber as a young Irish terrier puppy"
+            width="960"
+            height="640"
+            loading="lazy"
+          >
+          <figcaption>Small paws. Big plans.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img
+            src="images/hazel-flying.jpg"
+            alt="Hazel stretched out in mid-air beside the sea"
+            width="960"
+            height="960"
+            loading="lazy"
+          >
+          <figcaption>Half terrier. Half kangaroo.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img
+            src="images/amber-snow.jpg"
+            alt="Amber with snow on her nose and paws"
+            width="738"
+            height="960"
+            loading="lazy"
+          >
+          <figcaption>Caught nose-deep in winter.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img
+            src="images/hazel-with-puppies.jpg"
+            alt="Hazel lying with her newborn puppies"
+            width="867"
+            height="784"
+            loading="lazy"
+          >
+          <figcaption>Mum mode: fully activated.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img
+            src="images/amber-sunset.jpg"
+            alt="Amber silhouetted against a golden sunset on the beach"
+            width="960"
+            height="960"
+            loading="lazy"
+          >
+          <figcaption>Even the sun knew who was boss.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img src="images/IMG_7112.jpg" alt="Sienna greeting a woman outdoors" width="3024" height="4032" loading="lazy">
+          <figcaption>A joyful reunion.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img src="images/IMG_1993.jpg" alt="Sienna leaping through the sea with a ball" width="3240" height="4320" loading="lazy">
+          <figcaption>Baywatch.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img src="images/IMG_4374.jpg" alt="Savannah as a puppy resting on a wooden deck" width="3075" height="3024" loading="lazy">
+          <figcaption>Small dog, big dreams.</figcaption>
+        </figure>
+        <figure class="gallery-slide">
+          <img src="images/IMG_6778.jpg" alt="Savannah on the beach at sunset" width="3253" height="2782" loading="lazy">
+          <figcaption>Chasing the last light.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">Amberville Irish Terriers</footer>
+</body>
+</html>

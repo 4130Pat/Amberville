@@ -1,0 +1,289 @@
+/* EDIT THESE FIRST: shared colours, fonts and spacing for every page. */
+:root {
+  --colour-text: #252e29;
+  --colour-background: #fff;
+  --colour-accent: #357657;
+  --colour-border: var(--colour-accent);
+  --font-body: Helvetica, Arial, sans-serif;
+  --font-logo: var(--font-body);
+  --page-width: 1200px;
+  --page-padding: 32px;
+  --header-padding: 20px;
+  --link-spacing: 32px;
+}
+
+/* General page settings */
+* {
+  box-sizing: border-box;
+}
+
+/* Page colours and default font */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--colour-text);
+  background: var(--colour-background);
+  font-family: var(--font-body);
+}
+
+/* Header border and layout */
+.site-header {
+  border-bottom: 1px solid var(--colour-border);
+}
+
+.header-inner {
+  max-width: var(--page-width);
+  min-height: 100px;
+  padding: var(--header-padding) var(--page-padding);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* Logo: terrier silhouette, name and subtitle */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo-image {
+  display: block;
+  width: 76px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.logo-name {
+  display: block;
+  font: 26px var(--font-logo);
+  letter-spacing: 1px;
+}
+
+.logo-subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Navigation links */
+nav {
+  display: flex;
+  align-items: center;
+  gap: var(--link-spacing);
+}
+
+nav a {
+  padding: 12px 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 16px;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+/* Keyboard focus outline */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--colour-accent);
+  outline-offset: 5px;
+}
+
+/* Mobile menu button and its three lines */
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 12px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 23px;
+  height: 2px;
+  margin: 5px 0;
+  background: currentColor;
+  transition: transform .15s, opacity .15s;
+}
+
+/* Page content area (currently blank) */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--page-width);
+  margin: auto;
+  padding: 0 var(--page-padding);
+}
+
+/* Homepage hero. Other pages keep their existing content width. */
+.home-page {
+  max-width: none;
+  padding: 0;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 380px;
+  height: min(680px, 31vw);
+  background: #193744;
+  color: #fff;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep the dogs visible near the lower part of the photograph. */
+  object-position: center 70%;
+  z-index: -2;
+}
+
+/* The hero stays unobstructed so the dogs remain visible. */
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: var(--page-width);
+  height: 100%;
+  min-height: inherit;
+  margin: auto;
+  padding: 48px var(--page-padding);
+}
+
+.hero h1 {
+  max-width: 8em;
+  margin: 0;
+  font-family: var(--font-logo);
+  font-size: clamp(56px, 7vw, 100px);
+  font-weight: 700;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* Mobile layout: applies to screens 640px wide or smaller */
+@media (max-width: 640px) {
+  /* Put the title below the photograph on small screens. */
+  .hero {
+    height: auto;
+    min-height: 0;
+    background: #fff;
+    color: #000;
+  }
+
+  .hero-image {
+    position: relative;
+    display: block;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-position: center;
+    z-index: auto;
+  }
+
+  .hero::before {
+    display: none;
+  }
+
+  .hero-content {
+    padding: 28px var(--page-padding) 20px;
+  }
+
+  .hero h1 {
+    max-width: 12em;
+    color: #000;
+    font-family: var(--font-body);
+    font-size: clamp(36px, 9vw, 52px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+
+
+  :root {
+    --page-padding: 20px;
+    --header-padding: 16px;
+  }
+  .header-inner {
+    min-height: 84px;
+    gap: 0;
+  }
+
+  .logo-name {
+    font-size: 23px;
+  }
+
+  .logo-image {
+    width: 58px;
+  }
+
+  nav {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-top: 16px;
+  }
+
+  nav a {
+    padding: 16px 4px;
+  }
+
+  .menu-ready .menu-toggle {
+    display: block;
+  }
+
+  .menu-ready nav:not(.is-open) {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+/* Respect visitors who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle span {
+    transition: none;
+  }
+}
+
+/* Accessible page title without placing text over the photograph. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
