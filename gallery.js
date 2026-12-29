@@ -166,7 +166,9 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
 
   track.addEventListener('blur', () => track.classList.remove('pointer-interaction'));
 
-  // One drag or swipe can reveal one neighbour, regardless of flick speed.
+  // Keep short horizontal gestures distinct from the 8px tap tolerance.
+  const dragThreshold = 12;
+  const touchThreshold = 16;
   track.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     cancelAnimationFrame(animation);
@@ -195,9 +197,11 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     if (!drag || drag.id !== event.pointerId) return;
     const distance = event.type === 'pointerup' ? drag.x - event.clientX : 0;
     if (event.type !== 'pointerup' || Math.abs(distance) > 8) moved = true;
+    const threshold = event.pointerType === 'touch' ? touchThreshold : dragThreshold;
+    const horizontal = Math.abs(distance) > Math.abs(drag.y - event.clientY);
     drag = null;
     track.classList.remove('is-dragging');
-    move(Math.abs(distance) >= 32 ? Math.sign(distance) : 0);
+    move(horizontal && Math.abs(distance) >= threshold ? Math.sign(distance) : 0);
   }
 
   track.addEventListener('pointerup', finishDrag);
@@ -214,9 +218,9 @@ document.querySelectorAll('[data-gallery]').forEach(gallery => {
     event.preventDefault();
     clearTimeout(wheelTimer);
     wheelTimer = setTimeout(() => { wheelDistance = 0; }, 160);
-    if (Math.abs(wheelDistance) >= 32) return;
+    if (Math.abs(wheelDistance) >= dragThreshold) return;
     wheelDistance += event.deltaX;
-    if (Math.abs(wheelDistance) >= 32) move(Math.sign(wheelDistance));
+    if (Math.abs(wheelDistance) >= dragThreshold) move(Math.sign(wheelDistance));
   }, { passive: false });
 
   gallery.querySelector('.gallery-controls').hidden = false;
