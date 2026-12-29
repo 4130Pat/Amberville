@@ -9,7 +9,30 @@ closeButton.setAttribute('aria-label', 'Close photograph');
 closeButton.textContent = '×';
 document.body.append(viewer);
 
+let returnPosition;
+
+function restorePage() {
+  if (!returnPosition || viewer.open) return;
+  const { x, y, track, left } = returnPosition;
+  returnPosition = null;
+  document.body.classList.remove('viewing-photo');
+  document.body.style.removeProperty('--viewer-offset');
+  window.scrollTo({ left: x, top: y, behavior: 'instant' });
+  track.scrollLeft = left;
+}
+
+function closePhoto() {
+  viewer.close();
+  restorePage();
+}
+
 async function openPhoto(image) {
+  if (viewer.open) return;
+  const track = image.closest('.gallery-track');
+  returnPosition = { x: window.scrollX, y: window.scrollY, track, left: track.scrollLeft };
+  // Pin the page behind the dialog, including on mobile Safari.
+  document.body.style.setProperty('--viewer-offset', -window.scrollY + 'px');
+  document.body.classList.add('viewing-photo');
   // Keep the carousel photo visible while the full-size copy downloads.
   const preview = new Image();
   preview.alt = image.alt;
@@ -31,9 +54,14 @@ async function openPhoto(image) {
   if (viewer.open && preview.parentNode === viewer) preview.replaceWith(full);
 }
 
-viewer.addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', closePhoto);
+viewer.addEventListener('cancel', event => {
+  event.preventDefault();
+  closePhoto();
+});
 viewer.addEventListener('close', () => {
   // The close event can arrive after another photo has already opened.
+  restorePage();
   if (!viewer.open) viewer.replaceChildren();
 });
 

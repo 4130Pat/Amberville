@@ -261,6 +261,13 @@ h2 {
   cursor: grabbing;
 }
 
+/* Prevent the browser from scrolling the underlying page on focus return. */
+body.viewing-photo {
+  position: fixed;
+  top: var(--viewer-offset);
+  width: 100%;
+}
+
 html:has(.photo-viewer[open]) {
   overflow: hidden;
 }
@@ -413,6 +420,29 @@ html {
 .dog-card-link .dog-card-prompt,
 .dog-card-link:hover .dog-card-prompt {
   color: var(--colour-accent);
+}
+
+/* Keep the fragment target focusable without outlining a whole profile. */
+.dog-detail:focus {
+  outline: none;
+}
+
+.dog-detail:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--colour-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.dog-card-link,
+.back-to-dogs,
+.gallery-slide button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.dog-card-link:focus:not(:focus-visible),
+.back-to-dogs:focus:not(:focus-visible) {
+  outline: none;
 }
 
 /* Extended profiles: generous room for a story and an independent gallery. */
