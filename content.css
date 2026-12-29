@@ -406,8 +406,8 @@ html:has(.photo-viewer[open]) {
   }
 
   .home-introduction {
-    padding-top: 0;
-    padding-bottom: 40px;
+    padding-top: 20px;
+    padding-bottom: 20px;
   }
 }
 
