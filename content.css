@@ -257,6 +257,12 @@ h2 {
   cursor: grab;
 }
 
+/* Only the track is a keyboard stop. Taps can restore focus to a tile. */
+.gallery-slide button:focus,
+.gallery-track.pointer-interaction:focus {
+  outline: none;
+}
+
 .gallery-track.is-dragging button {
   cursor: grabbing;
 }
@@ -268,8 +274,15 @@ body.viewing-photo {
   width: 100%;
 }
 
+/* Cover the area exposed when mobile browser controls expand or retract. */
 html:has(.photo-viewer[open]) {
   overflow: hidden;
+  overscroll-behavior: none;
+  background: #101010;
+}
+
+.photo-viewer::backdrop {
+  background: #101010;
 }
 
 .photo-viewer {
@@ -277,6 +290,9 @@ html:has(.photo-viewer[open]) {
   inset: 0;
   width: 100%;
   height: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
   max-width: none;
   max-height: none;
   margin: 0;
